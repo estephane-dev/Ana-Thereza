@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pra você ❤️</title>
+
+  <!-- FONTES ELEGANTES -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #3a0ca3, #7209b7);
+      color: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      padding: 25px;
+      max-width: 340px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: #e0dede;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    }
+
+    #yes:hover {
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #ccc;
+      position: relative;
+    }
+
+    .music-btn {
+      background: rgba(255,255,255,0.08);
+      color: #ddd;
+      backdrop-filter: blur(10px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="main">
+    
+    <img src="image/fotoa.png" alt="Nós dois ❤️">
+
+    <h1>Ana Thereza ❤️</h1>
+
+    <p>
+      Quero um momento só nosso, com risadas, conversa boa, aquele clima gostoso… e principalmente você do meu lado, que já faz tudo ficar perfeito.
+    </p>
+
+    <p>
+      Então me responde uma coisa:<br>
+      você aceitaria ter um date comigo hoje?
+    </p>
+
+    <button id="yes">Claro que sim ❤️</button>
+    <button id="no">Não 😅</button>
+
+    <br>
+
+    <button class="music-btn" onclick="tocarMusica()">🎵 Tocar nossa música</button>
+
+  </div>
+
+  <div class="container hidden" id="final">
+    <h1>Perfeito 😏❤️</h1>
+    <p>
+      Então tá combinado…<br><br>
+      Hoje, 19h.<br>
+      Só eu, você… e um momento que eu quero que seja inesquecível.
+    </p>
+  </div>
+
+  <audio id="musica" src="douavida.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const main = document.getElementById("main");
+    const final = document.getElementById("final");
+    const musica = document.getElementById("musica");
+
+    function tocarMusica() {
+      musica.play();
+    }
+
+    noBtn.addEventListener("click", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      main.classList.add("hidden");
+      final.classList.remove("hidden");
+      musica.play();
+    });
+  </script>
+
+</body>
+</html>
